@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folio Académico · Comparativa v1.0 y rediseño v2.0</title>
+<style>
+  :root { color-scheme: light; --ink:#172b45; --blue:#1d4380; --teal:#006461; --line:#ccd5e0; --soft:#f1f5fa; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--soft); color:var(--ink); font:16px/1.48 "Segoe UI",Arial,sans-serif; }
+  main { max-width:1000px; margin:auto; background:white; padding:30px clamp(18px,5vw,55px); }
+  article { border-top:6px solid var(--blue); padding:16px 0 22px; }
+  h1,h2,h3,p { margin:0 0 .6em; }
+  h1,h2 { font-family:Georgia,serif; line-height:1.1; }
+  h1 { font-size:2.55rem; } h2 { font-size:1.8rem; }
+  h3 { font-size:1.06em; }
+  .label { color:var(--teal); font-weight:750; }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:12px 0; }
+  figure { margin:0; border:1px solid var(--line); min-width:0; }
+  figcaption { padding:7px 10px; border-bottom:1px solid var(--line); font-weight:700; }
+  .legacy { padding:12px; background:#f5f6f7; }
+  .new { padding:12px; }
+  .mast { background:var(--blue); color:white; padding:6px 9px; margin-bottom:9px; font-weight:700; }
+  .action { display:inline-block; padding:4px 8px; color:white; background:var(--teal); border-radius:3px; font-weight:700; }
+  .field { border:1px solid var(--line); padding:5px 8px; margin-bottom:6px; }
+  .callout { padding:8px 11px; border-left:4px solid var(--teal); background:var(--soft); }
+  .source { font-size:.88em; overflow-wrap:anywhere; }
+  table { width:100%; border-collapse:collapse; font-size:.94em; margin:5px 0 11px; }
+  th,td { border-bottom:1px solid var(--line); padding:5px 7px; text-align:left; vertical-align:top; }
+  th { background:var(--soft); }
+  ul { padding-left:1.35em; margin:.35em 0 .8em; }
+  @media(max-width:690px) { .pair { grid-template-columns:1fr; } }
+  @page { size:A4; margin:15mm; }
+  @media print {
+    body { font-size:10pt; background:white; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+    main { padding:0; }
+    article { padding-bottom:0; }
+    article + article { break-before:page; }
+    .pair { grid-template-columns:1fr 1fr; break-inside:avoid; }
+    tr { break-inside:avoid; }
+    h1 { font-size:30pt; } h2 { font-size:22pt; }
+  }
+</style>
+<main>
+<article>
+  <p class="label">Proyecto de grado · Comparativa para revisión</p>
+  <h1>Folio Académico</h1>
+  <p><strong>Del aplicativo actual (v1.0) al rediseño propuesto (v2.0)</strong><br>Dirección Académica · Institución Universitaria de Colombia</p>
+  <p class="callout"><strong>La v2.0 no empieza de cero.</strong> Conserva ingreso, entregas, revisión e informes. Rediseña cómo cada persona encuentra su siguiente tarea y cómo puede comprobar qué pasó con una entrega.</p>
+  <h3>Qué es evidencia y qué es diseño</h3>
+  <p>La columna <strong>v1.0</strong> reconstruye controles y rótulos encontrados en el código local. No son capturas del sistema ni prueba de funcionamiento. La columna <strong>v2.0</strong> muestra mockups estáticos con datos ficticios. El punto de partida es el commit <code>2e78c082</code> más cambios locales; se señala expresamente cuando una vista no está versionada.</p>
+  <h2>01 · Ingreso e inicio</h2>
+  <div class="pair">
+    <figure>
+      <figcaption>v1.0 · Reconstrucción desde el código</figcaption>
+      <div class="legacy">
+        <h3>Gestión Documental</h3>
+        <div class="field">Correo y contraseña</div>
+        <p>Después del ingreso, el inicio ofrece accesos a módulos según el rol.</p>
+        <p>Crear Documento · Subir Archivo · Ver Repositorio · Mis Documentos Drive · Informe de Gestión</p>
+      </div>
+    </figure>
+    <figure>
+      <figcaption>v2.0 · Mockup propuesto</figcaption>
+      <div class="new">
+        <div class="mast">Folio Académico</div>
+        <h3>Ingresar con tu cuenta institucional</h3>
+        <div class="field">Correo institucional</div><div class="field">Contraseña</div>
+        <p><span class="action">Iniciar sesión</span></p>
+        <p>Tras ingresar: <strong>Mis entregas</strong> para el docente; <strong>Cumplimiento de mi área</strong> para el decano; <strong>Administración institucional</strong> para el administrador.</p>
+      </div>
+    </figure>
+  </div>
+  <p><strong>Cambio:</strong> pasar de un menú de módulos a un inicio orientado a la tarea del rol. Se conserva la autenticación con correo y contraseña en el flujo base. El segundo factor pertenece al plan, no se muestra como implementado.</p>
+  <p><strong>Regla propuesta:</strong> docente = sus entregas; decano = su área asignada; administrador = toda la institución. La universidad debe confirmar qué constituye un área y si coordinación conserva la revisión delegada.</p>
+  <p class="source"><strong>Evidencia:</strong> <code>login.php:25,48,138</code> (verificación de contraseña y título); <code>index.php:68–134</code> (accesos del inicio).</p>
+</article>
+<article>
+  <p class="label">Folio Académico · Flujo docente y de revisión</p>
+  <h2>02 · Entregar y revisar un documento</h2>
+  <div class="pair">
+    <figure>
+      <figcaption>v1.0 · Reconstrucción desde el código</figcaption>
+      <div class="legacy">
+        <h3>Mis Documentos Drive</h3>
+        <p>El código distingue pendientes, completados y vencidos, entre otros estados.</p>
+        <div class="field">Entregar Documento · Seleccionar Archivo</div>
+        <h3>Entregas Recibidas</h3>
+        <p>Bandeja de Entregas · Historial de Entregas</p>
+        <div class="field">Retroalimentación · Vista Previa de Documento</div>
+      </div>
+    </figure>
+    <figure>
+      <figcaption>v2.0 · Mockup propuesto</figcaption>
+      <div class="new">
+        <div class="mast">Folio Académico · Mis entregas</div>
+        <h3>Informe de seguimiento</h3>
+        <p>Vence el 18 de septiembre, 17:00 · <strong>Pendiente</strong></p>
+        <p><span class="action">Entregar archivo</span></p>
+        <div class="field"><strong>Ejemplo de confirmación:</strong> ENT-024 · 16:42 · A tiempo</div>
+        <h3>Bandeja del área · Decano o revisor delegado</h3>
+        <p>ENT-024 · Docente de prueba 01 · Por revisar</p>
+        <p><span class="action">Guardar retroalimentación</span></p>
+      </div>
+    </figure>
+  </div>
+  <table>
+    <thead><tr><th>Se conserva</th><th>Se propone</th><th>Cómo se comprueba</th></tr></thead>
+    <tbody>
+      <tr><td>Carga, vencimiento y estado.</td><td>Mostrar primero la próxima obligación; confirmar el envío con referencia y hora.</td><td>El docente de prueba encuentra el vencimiento, carga un archivo y recupera el comprobante sin ayuda.</td></tr>
+      <tr><td>Bandeja, historial, vista previa y retroalimentación.</td><td>Mostrar la misma referencia en la bandeja y relacionar la revisión con el comprobante.</td><td>El revisor autorizado abre ENT-024, deja una observación y el docente correcto la puede consultar.</td></tr>
+    </tbody>
+  </table>
+  <p class="source"><strong>Evidencia:</strong> <code>mis_documentos_drive.php:47–63,130,254–271</code>; <code>ver_entregas_drive.php:104–118,284–310</code>.</p>
+</article>
+<article>
+  <p class="label">Folio Académico · Decanatura y Dirección Académica</p>
+  <h2>03 · Consultar y emitir un informe</h2>
+  <div class="pair">
+    <figure>
+      <figcaption>v1.0 · Reconstrucción desde el código</figcaption>
+      <div class="legacy">
+        <h3>Informe de Gestión Académica</h3>
+        <p>Dirección Académica · Periodo</p>
+        <div class="field">Informes recibidos de decanos</div>
+        <p>Tabla de actores con rol, documentos creados, entregas y último envío.</p>
+        <h3>Informe de Gestión – Decanatura</h3>
+        <p>La vista local permite consultar un periodo, ver entregas de docentes y enviar un informe a Dirección Académica.</p>
+      </div>
+    </figure>
+    <figure>
+      <figcaption>v2.0 · Mockup propuesto</figcaption>
+      <div class="new">
+        <div class="mast">Folio Académico · Cumplimiento</div>
+        <h3>Informe mensual · Septiembre</h3>
+        <p>Alcance: Área A · Corte: fin de mes</p>
+        <div class="field"><strong>18 de 24 a tiempo (75 %)</strong><br>3 tardías · 3 pendientes vencidas</div>
+        <p>Comparar con el periodo anterior · Ver las entregas del cálculo</p>
+        <p><span class="action">Descargar PDF</span> &nbsp; Descargar CSV</p>
+      </div>
+    </figure>
+  </div>
+  <p><strong>Cambio:</strong> mostrar el corte, la fórmula y el detalle. El decano exporta solo su área; el administrador puede consolidar todas las áreas. Validar el indicador con Dirección Académica. El PDF oficial no dependerá de IA.</p>
+  <p class="source"><strong>Evidencia:</strong> <code>informe_mensual.php:157–158,255,474–481</code>; <code>informe_decano.php:129,154–188,218–223</code> (vista local no versionada al revisar).</p>
+  <h3>Qué validar antes de presentar resultados</h3>
+  <ul>
+    <li>Instalar una copia saneada de v1.0 con datos ficticios y reemplazar las reconstrucciones por capturas verificadas, sin datos personales.</li>
+    <li>Usar el mismo periodo, permisos y conjunto de datos para comparar flujo de entrega e informe entre las versiones. Registrar tiempos y comprobar que las cifras coinciden con la evidencia del corte.</li>
+    <li>Confirmar qué debe quedar en el PDF y en el CSV según los formatos oficiales; no presentar el mockup como formulario aprobado.</li>
+  </ul>
+  <p class="callout"><strong>Guion de 10 minutos:</strong> 2 min para explicar el origen y los límites de la evidencia; 3 min para mostrar entrega y revisión; 3 min para mostrar el informe; 2 min para acordar los cambios y la validación. El cronograma, la arquitectura y los referentes quedan en el dossier de apoyo.</p>
+</article>
+</main>
+</html>

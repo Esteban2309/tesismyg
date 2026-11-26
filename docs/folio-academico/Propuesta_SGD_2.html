@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folio Académico — Propuesta de continuidad SGD 2.0</title>
+<style>
+  :root { color-scheme:light; --ink:#172b45; --blue:#1d4380; --paper:#f2f5f9; --rule:#c1ccda; --teal:#006461; --white:#fff; }
+  * { box-sizing:border-box; }
+  body { margin:0; color:var(--ink); background:var(--paper); font: 16px/1.55 "Segoe UI",Arial,sans-serif; }
+  main { max-width:1060px; margin:auto; background:var(--white); padding:0 clamp(18px,5vw,64px) 52px; }
+  header { border-top:9px solid var(--blue); padding:48px 0 25px; }
+  h1,h2,h3,p { margin-top:0; }
+  h1 { font:700 clamp(2.3rem,6vw,4.5rem)/1 Georgia,serif; letter-spacing:-.035em; margin-bottom:14px; }
+  h2 { font:700 1.8rem/1.14 Georgia,serif; margin:0 0 14px; }
+  h3 { font-size:1.02rem; margin-bottom:5px; }
+  p,ul,ol { margin-bottom:12px; }
+  a { color:var(--blue); }
+  a:focus-visible { outline:2px solid var(--teal); outline-offset:4px; }
+  .kicker { color:var(--teal); font-weight:700; margin-bottom:10px; }
+  .lead { font-size:1.18rem; max-width:68ch; }
+  .note { background:var(--paper); border-left:4px solid var(--teal); padding:12px 15px; }
+  nav { display:flex; flex-wrap:wrap; gap:6px 18px; border-block:1px solid var(--rule); padding:12px 0; }
+  section { margin-top:35px; }
+  table { width:100%; border-collapse:collapse; margin:10px 0 16px; }
+  th,td { padding:7px 9px; border-bottom:1px solid var(--rule); text-align:left; vertical-align:top; overflow-wrap:anywhere; }
+  th { background:var(--paper); }
+  .flow { display:flex; flex-wrap:wrap; align-items:center; gap:7px; padding:0; list-style:none; }
+  .flow li { border:1px solid var(--rule); padding:5px 10px; }
+  .flow li + li::before { content:"→ "; color:var(--teal); }
+  .brand { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-bottom:15px; }
+  .brand div { border-top:4px solid var(--blue); padding:7px 0; }
+  figure { margin:0 0 16px; border:1px solid var(--rule); break-inside:avoid; }
+  .screen { background:var(--paper); font-size:.86rem; }
+  .bar { background:var(--blue); color:var(--white); display:flex; justify-content:space-between; flex-wrap:wrap; gap:5px 15px; padding:7px 13px; }
+  .canvas { background:var(--white); padding:10px 13px; }
+  .tabs { color:var(--blue); border-bottom:1px solid var(--rule); padding:5px 13px; }
+  .screen h3 { font:700 1.25rem Georgia,serif; }
+  .screen p,.screen table { margin-bottom:5px; }
+  .screen td,.screen th { padding:4px 5px; }
+  .action { display:inline-block; background:var(--teal); color:var(--white); padding:3px 8px; border-radius:3px; font-weight:650; }
+  .state { color:var(--teal); font-weight:700; }
+  .drop { padding:5px 9px; border:1px dashed var(--blue); margin-bottom:5px; }
+  figcaption { padding:6px 12px; font-size:.82rem; border-top:1px solid var(--rule); }
+  footer { margin-top:28px; border-top:1px solid var(--rule); padding-top:10px; font-size:.88rem; }
+  @page { size:A4; margin:14mm; }
+  @media print {
+    * { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+    body { background:#fff; font-size:10pt; line-height:1.42; orphans:3; widows:3; }
+    main { padding:0; max-width:none; }
+    nav { display:none; }
+    header { padding:22px 0 5px; }
+    h1 { font-size:36pt; }
+    section { margin-top:20px; }
+    th,td { overflow-wrap:normal; padding:5px 8px; }
+    #alcance table th:first-child, #arquitectura table th:first-child, #mercado table th:first-child, #plan table th:first-child { width:19%; }
+    #alcance table th:last-child { width:17%; }
+    #roles table th:first-child { width:24%; }
+    h2,h3,caption { break-after:avoid; }
+    tr { break-inside:avoid; }
+    thead { display:table-header-group; }
+    .dossier-start { break-before:page; }
+    footer { margin-top:16px; break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <p class="kicker">Proyecto de grado · Propuesta para revisión docente</p>
+  <h1>Folio Académico</h1>
+  <p class="lead">Rediseño y arquitectura del Sistema de Gestión Documental Universitaria, versión 2.0</p>
+  <p>Dirección Académica · Institución Universitaria de Colombia<br>Documento de trabajo · Marca y alcance sujetos a validación</p>
+  <p class="note"><strong>Decisión propuesta:</strong> conservar el flujo que ya resuelve la v1.0 —asignar, entregar, revisar y reportar—, reorganizarlo en un monolito modular PHP/MySQL y rediseñar la experiencia por rol. La generación de informes no depende de IA. OpenRouter se plantea únicamente como piloto opcional con datos sintéticos.</p>
+</header>
+<nav aria-label="Contenido">
+  <a href="#vision">Resumen ejecutivo</a><a href="#alcance">Alcance</a><a href="#roles">Roles y permisos</a><a href="#arquitectura">Arquitectura</a><a href="#diseno">Rebranding y mockups</a><a href="#documentos">Documentos</a><a href="#ia">Piloto de IA</a><a href="#mercado">Entorno</a><a href="#plan">Cronograma</a><a href="#seguimiento">Seguimiento</a><a href="#anexos">Borradores académicos</a>
+</nav>
+
+<section id="vision">
+  <h2>Resumen ejecutivo para el decano</h2>
+  <table>
+    <thead><tr><th>Pregunta</th><th>Respuesta</th></tr></thead>
+    <tbody>
+      <tr><td>¿Qué existe?</td><td>Una base PHP/MySQL con cinco roles, carga y gestión de documentos, entregas, retroalimentación e informes. Estos componentes se identificaron en el código o en la documentación; todavía no se comprobó una instalación limpia.</td></tr>
+      <tr><td>¿Qué se va a hacer?</td><td>Rediseñar la experiencia por rol con la propuesta de marca Folio Académico y convertir el prototipo en una versión instalable y verificable. El primer incremento funcional se centra en trazabilidad y exportación de informes.</td></tr>
+      <tr><td>¿Quién puede ver qué?</td><td>El docente gestiona sus propias entregas; el decano consulta y gestiona su área asignada; el administrador tiene control funcional sobre todo el sistema, con registro de las acciones sensibles.</td></tr>
+      <tr><td>¿Cómo se ejecuta?</td><td>Doce semanas: sanear, reproducir la instalación, migrar por módulo, probar el flujo completo y comparar resultados con v1.0. El saneamiento es condición para avanzar.</td></tr>
+      <tr><td>¿Hacia dónde va?</td><td>De una demostración con datos sintéticos a un eventual piloto de sede, sujeto a validación. Solo después se evaluarán más sedes, integraciones y capacidad operativa.</td></tr>
+      <tr><td>¿Qué se pide en esta revisión?</td><td>Validar alcance y marca provisional, designar interlocutores, confirmar el calendario de seguimiento y facilitar los formatos oficiales vigentes. La IA es opcional, no una condición de entrega.</td></tr>
+    </tbody>
+  </table>
+  <h3>Guion de sustentación · 10 minutos</h3>
+  <p><strong>0–2 min:</strong> problema y línea base. <strong>2–5 min:</strong> explicar los tres perfiles y mostrar los mockups docente, decano y administrador. <strong>5–7 min:</strong> arquitectura y diferenciación. <strong>7–8 min:</strong> cronograma y métricas. <strong>8–10 min:</strong> confirmar cómo se define un área, qué pasa con coordinación y qué formatos se necesitan.</p>
+</section>
+
+<section id="alcance" class="dossier-start">
+  <h2>1. Problema, objetivo y alcance</h2>
+  <p>La documentación de base describe entregas dispersas, seguimiento difícil y armado manual de informes. La aplicación heredada ya ofrece una base para centralizar esas tareas. La v2.0 se justifica si conserva los flujos útiles y demuestra que ahora es más fácil reconstruir qué se entregó, revisó o reportó.</p>
+  <p><strong>Pregunta de trabajo:</strong> ¿cómo mejorar la trazabilidad de las entregas docentes y reducir el tiempo de preparación de informes sin reemplazar la plataforma técnica ni depender de servicios externos?</p>
+  <table>
+    <thead><tr><th>Decisión de alcance</th><th>Comportamiento esperado</th><th>Trazabilidad</th></tr></thead>
+    <tbody>
+      <tr><td>Conservar v1.0</td><td>Ingreso, roles, documentos, entregas recurrentes, retroalimentación, informes y correo.</td><td>RF-01–07; CU-02–03</td></tr>
+      <tr><td>Base obligatoria</td><td>Saneamiento, control de acceso, validación de archivos, límite de intentos, instalación repetible, pruebas y automatización.</td><td>RF-15–17; CU-09; RNF-01–11</td></tr>
+      <tr><td>Incremento prioritario</td><td>Auditoría, papelera, búsqueda por filtros y exportación CSV/PDF con permisos.</td><td>RF-08–11; CU-04–07</td></tr>
+      <tr><td>Segunda prioridad</td><td>Gráficas de cumplimiento, calendario y segundo factor. Si se aplazan, registrar de manera explícita la brecha; no presentarlos como entregados.</td><td>RF-12–14; CU-01, CU-08</td></tr>
+      <tr><td>Fuera del núcleo</td><td>Aplicación móvil nativa, migración de producción, conexión con otros sistemas y consumo de servicios de IA de pago. El piloto externo propuesto requiere validar una excepción respecto al alcance original.</td><td>Documento de requerimientos, §3</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Roles observados en el esquema:</strong> administrador, decano, coordinador de sede, docente de tiempo completo y docente de cátedra. La v2.0 agrupa los dos tipos de docente bajo un perfil visible, sin eliminar las categorías ni sus reglas. El perfil de coordinación queda como decisión institucional pendiente, no como una baja del rol heredado.</p>
+</section>
+
+<section id="roles" class="dossier-start">
+  <h2>1.1. Quién puede hacer qué en la v2.0</h2>
+  <p class="note"><strong>Regla general:</strong> el administrador actúa en toda la institución, el decano actúa en el área que tiene asignada y el docente actúa sobre sus propias entregas. Esta es una propuesta de acceso para aprobar, no una descripción de permisos ya implementados.</p>
+  <h3>Qué cambia respecto a la v1.0</h3>
+  <p>El esquema actual guarda cinco valores de rol y un campo de departamento de texto libre (<code>database_schema.sql:16–17</code>). La administración ya muestra un campo «Área / Departamento» (<code>gestionar_usuarios.php:290–291</code>). Eso demuestra que el concepto existe, pero no que todas las consultas, vistas previas o exportaciones estén limitadas al área. La v2.0 propone asociar a cada decano con un área identificada y aplicar esa misma restricción en todos los accesos.</p>
+  <table>
+    <thead><tr><th>Acción</th><th>Docente</th><th>Decano</th><th>Administrador</th></tr></thead>
+    <tbody>
+      <tr><td>Consultar entregas y documentos</td><td>Solo los propios y los que le asignen.</td><td>Solo los de su área.</td><td>Todas las áreas.</td></tr>
+      <tr><td>Crear obligaciones y revisar entregas</td><td>Entrega evidencia; consulta su revisión.</td><td>Asigna obligaciones, revisa y retroalimenta dentro de su área.</td><td>Gestiona o corrige en cualquier área, con registro.</td></tr>
+      <tr><td>Consultar y exportar informes</td><td>Consulta su historial y descarga sus comprobantes.</td><td>Consulta y exporta su área; remite el informe a Dirección Académica.</td><td>Consulta, exporta y consolida todas las áreas.</td></tr>
+      <tr><td>Gestionar usuarios, áreas y roles</td><td>No.</td><td>No; puede solicitar cambios al administrador.</td><td>Sí, incluido el alta y retiro de asignaciones.</td></tr>
+      <tr><td>Auditoría y papelera</td><td>Consulta sus comprobantes, no la auditoría global.</td><td>Consulta el historial de gestión de su área; no borra definitivamente.</td><td>Consulta la auditoría global y restaura. La eliminación definitiva requiere confirmación, política de retención y registro.</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Ejemplo para la reunión:</strong> una docente ve la actividad que le asignaron, adjunta evidencia y obtiene el comprobante ENT-024. El decano de su área revisa esa entrega y la incluye en el informe de su área. Otro decano no puede verla, ni desde búsqueda ni mediante un enlace directo. El administrador sí puede consultarla y consolidar el informe institucional.</p>
+  <p><strong>Contexto institucional comprobado:</strong> el portal público lista programas distintos, entre ellos Ingeniería de Software y Administración de Empresas. Sirven como ejemplos para mostrar cómo separar datos en una demostración: no confirman que el permiso deba asignarse por programa, que esos programas sean áreas distintas, ni quién tiene autoridad sobre ellos. La página pública de opciones de grado orienta sobre modalidades; los formatos y criterios de este proyecto siguen pendientes de confirmación con la universidad.</p>
+  <h3>Decisiones que debe validar Decanatura</h3>
+  <ol>
+    <li>Definir qué significa «área» para el permiso: facultad, programa, sede o combinación. Determinar si un decano puede atender más de un área y quién autoriza cada asignación.</li>
+    <li>Decidir si coordinación conserva un perfil delegado para revisar entregas. Hasta resolverlo, no eliminar el rol v1.0, sustituirlo por administrador ni ampliar sus permisos.</li>
+    <li>Decidir si Dirección Académica necesita consultar el consolidado con un perfil institucional de solo lectura. No entregar privilegios administrativos solo para consultar un informe.</li>
+    <li>Definir el acceso histórico cuando un docente cambia de área, antes de migrar los registros. El cambio no debe reasignar silenciosamente entregas antiguas.</li>
+  </ol>
+  <h3>Pruebas de aceptación propuestas</h3>
+  <p>Con dos áreas ficticias, comprobar que el docente A no ve entregas del docente B; que el decano A solo obtiene datos y totales de su área en listado, búsqueda, vista previa, descarga y PDF/CSV; que un decano sin área no recibe el consolidado; y que el administrador puede gestionar ambas áreas dejando evidencia de los cambios sensibles. No basta con ocultar botones: el servidor debe verificar rol y ámbito en cada operación.</p>
+</section>
+
+<section id="arquitectura">
+  <h2>2. Arquitectura propuesta</h2>
+  <p><strong>Monolito modular, MVC ligero y autoload PSR-4.</strong> Un despliegue y una base de datos facilitan la instalación y el mantenimiento del equipo. Separar las reglas de negocio de las pantallas y de MySQL permite probarlas sin una interfaz. Frente a los microservicios, se renuncia a desplegar módulos de forma independiente a cambio de una operación más simple y adecuada al plazo de 10–12 semanas.</p>
+  <ol class="flow" aria-label="Flujo de una solicitud">
+    <li>Navegador</li><li>Entrada web y controles</li><li>Controlador y vista MVC</li><li>Caso de uso</li><li>Repositorios y adaptadores</li>
+  </ol>
+  <table>
+    <thead><tr><th>Componente</th><th>Responsabilidad</th><th>Límite</th></tr></thead>
+    <tbody>
+      <tr><td>Presentación</td><td>Vistas PHP, rutas, formularios, validación de entrada, sesión, CSRF, respuestas accesibles.</td><td>No consulta tablas directamente ni decide permisos solo mostrando u ocultando botones.</td></tr>
+      <tr><td>Aplicación</td><td>Orquesta entregas, revisión, documentos, auditoría e informes mediante una sola implementación de cada caso de uso.</td><td>Las páginas migradas y los puntos de entrada compatibles reutilizan los mismos servicios.</td></tr>
+      <tr><td>Dominio</td><td>Políticas de permisos, plazos, recurrencia, estados y cálculo de cumplimiento.</td><td>Reglas comprobables sin HTTP, correo ni IA.</td></tr>
+      <tr><td>Infraestructura</td><td>MySQL, almacenamiento privado, exportación PDF/CSV, correo y tareas programadas. Adaptador de IA separado, solo si se aprueba.</td><td>Configuración por entorno; no almacenar claves en Git ni enviar adjuntos a servicios externos.</td></tr>
+    </tbody>
+  </table>
+  <h3>Módulos, datos y despliegue</h3>
+  <ul>
+    <li><strong>Identidad:</strong> sesión, cuentas y permisos por función y recurso. Registrar el área como entidad con identificador; asociar explícitamente a cada decano con su ámbito; vincular cada obligación y entrega con su área; y comprobar el permiso en el servidor antes de leer, escribir, descargar o generar informes. Sin asignación válida, denegar el acceso acotado. No derivar autorización del texto de departamento ni de un filtro enviado por el navegador.</li>
+    <li><strong>Entregas y documentos:</strong> periodo, obligación, ocurrencia, envío, archivo y revisión. Cada ocurrencia se identifica por su obligación y vencimiento; los reintentos de tareas programadas no deben duplicarla. Definir el vencimiento con zona horaria institucional.</li>
+    <li><strong>Auditoría y papelera:</strong> registrar actor, acción, recurso, fecha y resultado sin copiar el contenido del archivo. La eliminación lógica no expone el archivo; restaurar vuelve a validar ubicación y permisos. La eliminación definitiva requiere política institucional y confirmación.</li>
+    <li><strong>Operación:</strong> una aplicación PHP, MySQL y volumen privado para archivos; un esquema de referencia, migraciones versionadas y conjunto de datos sintéticos. Mantener separadas la configuración de prueba y producción. El instalador deja de estar disponible una vez completada la instalación.</li>
+  </ul>
+  <h3>Flujo crítico: entrega docente</h3>
+  <p>Comprobar cuenta, asignación, ámbito, plazo y CSRF → validar tipo MIME y tamaño → guardar el archivo fuera del directorio público → registrar la entrega y el evento → devolver comprobante y programar la notificación. Si falla el registro, no confirmar la entrega y limpiar el archivo temporal. Si solo falla el correo, conservar la entrega y registrar el fallo de notificación.</p>
+  <p><strong>Migración incremental:</strong> primero comparar las rutas y reglas que existen, consolidar la instalación y acordar pruebas de caracterización. Migrar después entregas y revisión, documentos y, por último, informes y exportación. Retirar las rutas anteriores al comprobar el comportamiento y no únicamente al terminar de mover archivos.</p>
+</section>
+
+<section id="diseno">
+  <h2>3. Rebranding y mockups</h2>
+  <p><strong>Folio Académico</strong> es un nombre provisional. «Folio» vincula la identidad con la evidencia documental. El cambio visible no es solo de colores: el inicio del docente prioriza lo que vence; el del revisor, lo pendiente; y el del decano, el periodo que debe reportar. No se usa el escudo institucional hasta validar la marca.</p>
+  <div class="brand">
+    <div><strong>Color</strong><br>Azul #1D4380 para navegación, verde #006461 para acciones y estados, fondo #F2F5F9, texto #172B45 y blanco #FFFFFF.</div>
+    <div><strong>Tipografía</strong><br>Georgia en títulos y Segoe UI en interfaz como referencia. Jerarquía mediante tamaño y peso, sin depender del color.</div>
+    <div><strong>Lenguaje y acceso</strong><br>«Entregar archivo», «Guardar retroalimentación», «Descargar PDF». Estados con texto, foco visible y formularios operables por teclado.</div>
+  </div>
+  <figure>
+    <div class="screen">
+      <div class="bar"><strong>Folio Académico</strong><span>Acceso institucional</span></div>
+      <div class="canvas"><h3>Ingresar a Folio Académico</h3><p>Correo institucional · usuario@ejemplo.invalid</p><p>Contraseña · ••••••••</p><span class="action">Iniciar sesión</span><p>Si corresponde, se solicita el segundo factor en el siguiente paso.</p></div>
+    </div>
+    <figcaption>01 · Ingreso. Un mensaje genérico evita revelar si existe la cuenta. CU-01.</figcaption>
+  </figure>
+  <figure>
+    <div class="screen">
+      <div class="bar"><strong>Folio Académico</strong><span>Perfil docente · periodo de demostración</span></div>
+      <div class="tabs">Mis entregas · Calendario · Retroalimentación</div>
+      <div class="canvas"><h3>Mis entregas</h3>
+        <table><thead><tr><th>Actividad</th><th>Vence</th><th>Estado</th></tr></thead><tbody><tr><td>Informe de seguimiento</td><td>18 de septiembre, 17:00</td><td><span class="action">Entregar archivo</span></td></tr><tr><td>Plan de módulo</td><td>12 de septiembre, 17:00</td><td class="state">Entregado · Ver comprobante</td></tr></tbody></table>
+        <p><strong>Al abrir la primera fila:</strong></p><div class="drop">Seleccionar archivo · Ver tipos permitidos y tamaño máximo</div><p>Confirmación: «Entrega registrada» con fecha, estado y número de comprobante.</p>
+      </div>
+    </div>
+    <figcaption>02 · Inicio docente y estado de carga. El calendario y el listado muestran el mismo vencimiento. CU-02, CU-08.</figcaption>
+  </figure>
+  <figure>
+    <div class="screen">
+      <div class="bar"><strong>Folio Académico</strong><span>Perfil coordinador · sede de demostración</span></div>
+      <div class="tabs">Bandeja de revisión · Documentos · Informes</div>
+      <div class="canvas"><h3>Revisar entrega · Informe de seguimiento</h3><p>Docente de prueba 01 · Entregado a tiempo · Ver archivo</p><div class="drop">Retroalimentación: indique qué está correcto y qué debe ajustar.</div><span class="action">Guardar retroalimentación</span></div>
+    </div>
+    <figcaption>03 · Revisión. Si el campo está vacío, se indica cómo corregirlo sin perder el contexto. CU-03.</figcaption>
+  </figure>
+  <figure>
+    <div class="screen">
+      <div class="bar"><strong>Folio Académico</strong><span>Perfil decano · Área A (ejemplo)</span></div>
+      <div class="tabs">Cumplimiento · Calendario · Exportaciones</div>
+      <div class="canvas"><h3>Informe mensual de cumplimiento</h3><p>Periodo: septiembre · Alcance: Área A · Corte: fin de mes</p><p><strong>18 de 24 a tiempo (75 %)</strong> · 3 tardías · 3 pendientes vencidas</p><p>Periodo comparable anterior: 16 de 24 (66,7 %). Diferencia: +8,3 puntos porcentuales.</p><p><span class="action">Descargar PDF</span> &nbsp; Descargar CSV</p></div>
+    </div>
+    <figcaption>04 · Informe. Mostrar numerador, denominador y corte; sin datos, explicar por qué no se genera el archivo. CU-07, CU-08.</figcaption>
+  </figure>
+  <figure>
+    <div class="screen">
+      <div class="bar"><strong>Folio Académico</strong><span>Perfil administrador · Alcance institucional</span></div>
+      <div class="tabs">Usuarios y roles · Áreas · Consolidado · Auditoría · Papelera</div>
+      <div class="canvas"><h3>Auditoría de actividad</h3><p>Filtros: fecha · actor · acción · recurso</p><table><thead><tr><th>Fecha</th><th>Actor</th><th>Acción</th><th>Referencia</th></tr></thead><tbody><tr><td>18 sep., 16:42</td><td>Docente de prueba 01</td><td>Archivo entregado</td><td>ENT-024</td></tr><tr><td>18 sep., 17:10</td><td>Coordinador de prueba</td><td>Revisión registrada</td><td>ENT-024</td></tr></tbody></table><p>Papelera: ver ubicación y restaurar con confirmación.</p></div>
+    </div>
+    <figcaption>05 · Administración. Auditar la consulta y separar la restauración del borrado definitivo. CU-04–05.</figcaption>
+  </figure>
+  <p><strong>Pantallas complementarias:</strong> búsqueda con filtros por texto, docente, periodo, estado y fecha; resultados limitados por permisos (CU-06). Instalador con revisión previa del entorno, creación del esquema y administrador inicial, o explicación del requisito faltante (CU-09). En móvil la navegación admite varias líneas y las acciones prioritarias se ubican antes de los datos secundarios.</p>
+</section>
+
+<section id="documentos">
+  <h2>4. Documentos institucionales y generación</h2>
+  <p>Hay dos entregables diferentes: <strong>los archivos que produce el sistema</strong> y <strong>los documentos que exige la universidad para aprobar el proyecto de grado</strong>. Hasta recibir los formatos vigentes, no usar los borradores como formularios oficiales.</p>
+  <table>
+    <thead><tr><th>Entregable del sistema</th><th>Campos mínimos propuestos</th><th>Validación</th></tr></thead>
+    <tbody>
+      <tr><td>Comprobante de entrega</td><td>Referencia, actividad, periodo, fecha límite, recepción y estado.</td><td>El docente ve el mismo estado en pantalla y en el comprobante.</td></tr>
+      <tr><td>Informe mensual consolidado</td><td>Periodo, corte, programa o sede autorizados, obligaciones, totales, filtros y definición del indicador.</td><td>Comparar PDF/CSV contra el cálculo para la misma selección; revisar redondeo y ámbito.</td></tr>
+      <tr><td>Informe de decanatura</td><td>Periodo, alcance autorizado, desglose y observaciones, con fecha de generación.</td><td>Confirmar con la Dirección Académica los campos, el destinatario y si es un formato distinto del consolidado.</td></tr>
+      <tr><td>Constancia de revisión, si se requiere</td><td>Referencia, fecha, estado y retroalimentación visible para el destinatario.</td><td>Confirmar si debe ser descargable o basta con el registro en pantalla.</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Diseño del generador:</strong> caso de uso autoriza y filtra → toma un corte de los datos → valida campos de una plantilla versionada → genera archivo → registra evento. Usar CSV para análisis y PDF para presentación; añadir DOCX editable solo si el formato oficial lo exige y la plantilla es compatible. La aplicación actual declara TCPDF y PHPWord en Composer: verificar su encaje antes de añadir dependencias. Números, fechas, identificadores, firmas y campos obligatorios no se inventan ni los completa un modelo.</p>
+  <p><strong>Ficha por formato oficial:</strong> registrar nombre y código, versión y fecha, fuente institucional, campos obligatorios, firmantes, formato de entrega, responsable de revisión y evidencia de aprobación. Cuando llegue la plantilla, mapear campos y generar un ejemplo con datos ficticios para validación antes de activar la exportación definitiva.</p>
+</section>
+
+<section id="ia">
+  <h2>5. Piloto de IA: comparar, no comprometer el sistema</h2>
+  <p><strong>Único caso inicial:</strong> redactar un borrador narrativo a partir de cifras de un informe sintético. Comparar la plantilla sin IA con dos modelos de OpenRouter disponibles al aprobar el piloto. El usuario revisa la sugerencia; el PDF oficial se genera con las reglas y los datos del sistema incluso si falla el proveedor. La futura clave se configuraría del lado del servidor como variable de entorno, nunca en el navegador, Git o este documento.</p>
+  <ul>
+    <li><strong>Activación:</strong> deshabilitado por defecto, separado del flujo oficial. Acordar con el profesor el alcance, el tope de gasto, las alternativas sin IA y las condiciones de uso del proveedor. No dar por hecho que un modelo gratuito tendrá disponibilidad o límites suficientes.</li>
+    <li><strong>Privacidad:</strong> enviar solo datos fabricados para el piloto; excluir nombres, identificadores, correos, documentos y bases reales. Elegir explícitamente modelos y proveedores permitidos, restringir la retención y no permitir alternativas fuera de la lista. Verificar política efectiva y costos antes de encenderlo.</li>
+    <li><strong>Comparación:</strong> ejecutar las mismas diez entradas sintéticas, incluidas cifras sin denominador y periodos sin datos. Registrar modelo, versión, fecha, latencia, costo que reporte el proveedor, correcciones humanas y coincidencia de todas las cifras. Tratar la salida como texto sin instrucciones ejecutables.</li>
+    <li><strong>Criterio propuesto:</strong> ninguna afirmación numérica sin respaldo, cero datos reales enviados y una reducción medible en el tiempo de redactar tras revisión humana. Si no supera la plantilla o no se autoriza, documentar el resultado y dejar la función desactivada.</li>
+  </ul>
+</section>
+
+<section id="mercado">
+  <h2>6. Referentes, líneas de apoyo y proyección</h2>
+  <p>La comparación es funcional: identifica soluciones que cubren parte del problema y qué habría que configurar o integrar. No es un estudio de precios, participación de mercado ni una evaluación de compra.</p>
+  <table>
+    <thead><tr><th>Referente</th><th>Qué cubre</th><th>Implicación para Folio Académico</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://moodle.com/solutions/lms/">Moodle LMS</a></td><td>Gestión del aprendizaje, cursos e integraciones educativas.</td><td>Referente para entregas y retroalimentación. Antes de proponer su adopción habría que comprobar cómo representar las obligaciones de docentes por sede y los cortes de decanatura.</td></tr>
+      <tr><td><a href="https://nextcloud.com/files/">Nextcloud Files y Flow</a></td><td>Almacenamiento, colaboración, control de acceso, versiones y herramientas de automatización.</td><td>Alternativa para gestión de archivos. Habría que diseñar y validar el flujo de obligaciones recurrentes y el cálculo de cumplimiento para el proceso académico.</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Diferenciación a demostrar:</strong> conectar en un mismo flujo una obligación docente recurrente, su entrega, la revisión y la evidencia que respalda el informe por periodo. No se pretende reemplazar un LMS ni competir con un gestor de archivos generalista.</p>
+  <h3>Líneas de apoyo</h3>
+  <ul>
+    <li><strong>Disponibles:</strong> código heredado, esquema y scripts SQL, Composer con bibliotecas de documentos y correo, tesis, manual técnico, manual de usuario y propuesta de continuidad.</li>
+    <li><strong>Herramientas previstas:</strong> Git para trazabilidad, Docker Compose para instalación, PHPUnit y PHPStan para control de calidad, y CI para repetir las verificaciones. Son parte del plan; no se presentan como ya configuradas.</li>
+    <li><strong>Apoyo por confirmar:</strong> profesor para validar alcance y evidencia, decanatura para formatos e indicadores, TI institucional para ambiente y políticas de datos, y docentes autorizados para la prueba de usabilidad.</li>
+  </ul>
+  <h3>Líneas futuras y escalabilidad</h3>
+  <p><strong>Tras la v2.0:</strong> piloto en una sede con respaldo y restauración probados, métricas de tiempos y un responsable operativo. <strong>Con más sedes:</strong> medir volumen, latencia y tamaño de archivos antes de añadir índices, procesamiento en segundo plano o almacenamiento de objetos. <strong>A largo plazo:</strong> evaluar identidad institucional, interoperabilidad y catálogo de plantillas solo si se aprueban permisos, soporte y costos. No requieren dividir el sistema en microservicios de entrada.</p>
+</section>
+
+<section id="plan">
+  <h2>7. Cronograma de trabajo detallado</h2>
+  <p>Los plazos son estimados desde el arranque acordado. El estudiante prepara los entregables; el profesor revisa su cumplimiento y los responsables institucionales validan las decisiones que les correspondan.</p>
+  <table>
+    <thead><tr><th>Fase y tiempo</th><th>Trabajo por semana</th><th>Entregable y criterio de paso</th></tr></thead>
+    <tbody>
+      <tr><td>0 · Saneamiento<br>S1 (1 semana)</td><td>Inventariar y preservar la copia; revisar los nueve hallazgos reportados, coordinar la rotación de credenciales, separar archivos reales y comprobar permisos.</td><td>Fin de S1: copia de trabajo saneada e informe privado con evidencia por hallazgo. Bloquea las demás fases.</td></tr>
+      <tr><td>1 · Instalación<br>S2–S3 (2 semanas)</td><td>S2: consolidar esquema y datos sintéticos. S3: preparar instalador y Docker Compose, ejecutar el recorrido mínimo y tomar la línea base de informes.</td><td>Fin de S3: guía reproducible, registro cronometrado en entorno limpio y una entrega de prueba.</td></tr>
+      <tr><td>2 · Arquitectura<br>S4–S6 (3 semanas)</td><td>S4: caracterizar flujos y definir estructura, reglas y permisos. S5: migrar entregas y revisión. S6: migrar documentos e informes; consolidar validaciones y pruebas.</td><td>Fin de S6: módulos migrados y resultados de la primera batería PHPUnit/PHPStan; conservar flujos comprobados.</td></tr>
+      <tr><td>3 · Funcionalidad<br>S7–S9 (3 semanas)</td><td>S7: auditoría y papelera. S8: búsqueda, exportación y CI. S9: gráficas, calendario y segundo factor según capacidad; piloto de IA solo si ya fue autorizado.</td><td>Fin de S9: matriz v1.0/v2.0, demostración sintética y pruebas por caso de uso; registrar recortes aprobados.</td></tr>
+      <tr><td>4 · Usabilidad<br>S10 (1 semana)</td><td>Probar identidad y flujos con docentes autorizados; revisar navegación por teclado, contraste y etiquetas. Acordar muestra y consentimiento antes de la sesión.</td><td>Fin de S10: informe con finalización, tiempo, errores y ajustes priorizados, sin identificar participantes.</td></tr>
+      <tr><td>5 · Validación<br>S11–S12 (2 semanas)</td><td>S11: repetir mediciones y completar evidencia. S12: incorporar anexos y formatos disponibles, ensayar la sustentación y cerrar pendientes.</td><td>Fin de S12: documento final, matriz de evidencias y demostración reproducible con datos sintéticos.</td></tr>
+    </tbody>
+  </table>
+  <p>Diez semanas es el escenario mínimo del cronograma, no la planificación base. Si se comprime el plazo, proteger primero el saneamiento, la instalación y la validación final; declarar cualquier cambio de alcance.</p>
+  <table>
+    <thead><tr><th>Métrica del plan</th><th>Cómo medirla</th></tr></thead>
+    <tbody>
+      <tr><td>9 de 9 hallazgos cerrados</td><td>Un registro y una comprobación de cierre por hallazgo; no incluir credenciales ni ejemplos reales en el informe público.</td></tr>
+      <tr><td>Instalación en menos de 10 min</td><td>Misma definición de máquina limpia; medir desde el inicio del procedimiento documentado hasta la comprobación de acceso y entrega. Registrar si hubo descargas y cómo afectaron el tiempo.</td></tr>
+      <tr><td>100 % de pruebas críticas aprobadas</td><td>Listar y ejecutar las pruebas de recurrencia, permisos y cálculo de cumplimiento en entorno aislado; conservar resultado y versión.</td></tr>
+      <tr><td>Reducción del tiempo de informe</td><td>Comparar el mismo periodo sintético, filtros, operador o perfil y salida equivalente en v1.0 y v2.0. Repetir tres veces, publicar mediana y reducción relativa. Si no hay reducción, reportarlo.</td></tr>
+      <tr><td>$0 en licencias</td><td>Inventariar software y licencias; separar el costo de licencias del costo de alojamiento o del piloto, si existieran.</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Indicador docente propuesto:</strong> entregas a tiempo ÷ ocurrencias exigibles y vencidas al corte × 100. Mostrar también tardías y pendientes vencidas. Si el denominador es cero, mostrar «Sin obligaciones exigibles», no 0 %. Aprobar con la universidad cómo tratar prórrogas, exenciones, cambios de sede y cierres antes de usar el cálculo como indicador institucional. La tendencia describe resultados observados; no atribuye causalidad por sí sola.</p>
+  <p><strong>Validaciones adicionales:</strong> medir la búsqueda con volumen de referencia para valorar la meta propuesta de menos de 2 s; documentar teclado, contraste y etiquetas tomando WCAG 2.1 AA como referencia, sin afirmar certificación.</p>
+</section>
+
+<section id="seguimiento">
+  <h2>8. Calendario de reuniones de seguimiento</h2>
+  <p><strong>Cadencia propuesta:</strong> revisión formal cada dos semanas, 25 minutos, el mismo día y hora por acordar. En las semanas sin reunión, enviar un resumen de una página con avance, evidencia, bloqueo y decisión pendiente. Si hay un bloqueo de saneamiento u otro impedimento crítico, avisar sin esperar la siguiente revisión.</p>
+  <table>
+    <thead><tr><th>Momento tentativo</th><th>Evidencia a presentar</th><th>Decisión o resultado esperado</th></tr></thead>
+    <tbody>
+      <tr><td>Inicio de S1</td><td>Propuesta ejecutiva y mockups.</td><td>Alinear alcance y designar contacto institucional; solicitar formatos oficiales.</td></tr>
+      <tr><td>Cierre de S2</td><td>Informe de saneamiento y borrador de esquema.</td><td>Validar que se superó la fase bloqueante y revisar el entorno de prueba.</td></tr>
+      <tr><td>Cierre de S4</td><td>Evidencia de instalación y diagrama de arquitectura.</td><td>Aprobar límites de módulos y reglas críticas.</td></tr>
+      <tr><td>Cierre de S6</td><td>Demostración de flujos migrados y pruebas.</td><td>Validar conservación de funciones y prioridad de auditoría/exportación.</td></tr>
+      <tr><td>Cierre de S8</td><td>Demostración de auditoría y exportación.</td><td>Confirmar campos de los informes, alcance de S9 y participantes de usabilidad.</td></tr>
+      <tr><td>Cierre de S10</td><td>Resultados de usabilidad y matriz de funcionalidades.</td><td>Acordar ajustes finales y decidir qué queda como trabajo futuro.</td></tr>
+      <tr><td>Cierre de S12</td><td>Documento, mediciones y demostración final.</td><td>Revisar pendientes y dejar constancia de las observaciones de cierre.</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Continuidad:</strong> el estudiante comparte evidencia antes de cada sesión y registra decisiones, responsable, fecha límite y siguiente revisión en el acta. Las semanas son relativas al inicio aprobado y no equivalen a citas reservadas.</p>
+</section>
+
+<section id="anexos">
+  <h2>9. Borradores académicos y decisiones pendientes</h2>
+  <p class="note"><strong>No son formatos oficiales.</strong> Completar o sustituir estos campos al recibir los instructivos vigentes. No se presume aval, firma, muestra ni fecha aprobada.</p>
+  <h3>Borrador de anteproyecto</h3>
+  <p><strong>Título:</strong> Rediseño y evolución del Sistema de Gestión Documental de la Dirección Académica.<br><strong>Estudiante / programa / director:</strong> [por completar].<br><strong>Problema y justificación:</strong> entregas dispersas y elaboración manual de informes; se propone mejorar trazabilidad y tiempos sobre el sistema existente.<br><strong>Objetivo general:</strong> diseñar, implementar y evaluar una versión 2.0 reproducible que preserve los flujos documentales y permita medir las mejoras.<br><strong>Método:</strong> caracterización de v1.0, diseño, entregas iterativas, verificación técnica y evaluación de usabilidad. Población y muestra: [por acordar].<br><strong>Entregables y cronograma:</strong> secciones 4, 7 y 8. Registro de revisión: [fecha, observaciones y responsable].</p>
+  <h3>Borrador de acta de seguimiento</h3>
+  <p>Fecha y participantes: [por completar]. Hito y evidencia revisada: [por completar]. Decisiones, alcance aprobado y cambios: [por completar]. Compromiso, responsable y fecha: [por completar]. Próxima revisión y firmas: [según formato vigente].</p>
+  <h3>Borrador de ficha de validación</h3>
+  <p>Identificador de prueba y requisito: [RF/RNF/CU]. Versión y datos ficticios: [por completar]. Pasos y resultado esperado: [por completar]. Resultado observado, evidencia y veredicto: [por completar]. Observador y fecha: [por completar].</p>
+  <h3>Primera revisión con el profesor</h3>
+  <ol>
+    <li>Aprobar el nombre o indicar lineamientos de marca; validar los tres perfiles principales, la correspondencia con los cinco roles heredados y el significado de «área».</li>
+    <li>Confirmar alcance mínimo y criterios de éxito, y pedir los formatos oficiales, rúbrica, calendario, firmas y requisitos para usar participantes.</li>
+    <li>Decidir si el piloto externo se autoriza solo con datos sintéticos y fuera del núcleo. Si no se autoriza, mantener el generador convencional.</li>
+  </ol>
+</section>
+
+<footer>
+  <strong>Fuentes de trabajo:</strong> «Requerimientos, Alcance y Casos de Uso», §§1–6; «Cronograma de Trabajo», §§1–5; tesis «Desarrollo e implementación de un sistema web de gestión documental para la Dirección Académica de la Institución Universitaria de Colombia»; «Manual Técnico»; «Manuales de Usuario SGD»; copia local de <code>gestionDoc</code> (<code>database_schema.sql</code>, <code>gestionar_usuarios.php</code>, <code>composer.json</code> y README). Fuentes públicas: <a href="https://universitariadecolombia.edu.co/">portal institucional</a> (universitariadecolombia.edu.co), <a href="https://universitariadecolombia.edu.co/ingenieria-software">programa de Ingeniería de Software</a> y <a href="https://universitariadecolombia.edu.co/opciones-de-grado">opciones de grado</a>. Para el piloto: <a href="https://openrouter.ai/docs/guides/routing/provider-selection">selección de proveedores de OpenRouter</a>. No se verificaron formatos oficiales vigentes ni una política institucional de permisos aplicable al sistema.
+</footer>
+</main>
+</body>
+</html>
